@@ -1,9 +1,9 @@
 import packageInfo from '../package.json';
 
-import { LitElement, PropertyValues, TemplateResult, css, html } from 'lit';
+import { css, html, LitElement, PropertyValues, TemplateResult } from 'lit';
 import { property, query } from 'lit/decorators.js';
 
-import { hasTemplate, renderTemplate } from 'ha-nunjucks';
+import { hasTemplate, REGISTRY_UPDATED, renderTemplate } from 'ha-nunjucks';
 
 import { BaseCustomFeature } from './classes/base-custom-feature';
 import './classes/custom-feature-dropdown';
@@ -40,6 +40,7 @@ export class CustomFeaturesRow extends LitElement {
 	entryTypes: CardFeatureType[] = [];
 
 	rtl: boolean = false;
+	winAbort?: AbortController;
 
 	static getConfigElement() {
 		return document.createElement('custom-features-row-editor');
@@ -183,7 +184,8 @@ export class CustomFeaturesRow extends LitElement {
 		if (
 			changedProperties.has('hass') ||
 			changedProperties.has('context') ||
-			changedProperties.has('stateObj')
+			changedProperties.has('stateObj') ||
+			changedProperties.size == 0
 		) {
 			this.setAttribute('theme', this.hass.themes.darkMode ? 'dark' : 'light');
 
@@ -282,6 +284,19 @@ export class CustomFeaturesRow extends LitElement {
 
 	firstUpdated() {
 		this.addEventListener('cf-attributes', this.onAttributeEvent);
+	}
+
+	connectedCallback() {
+		super.connectedCallback();
+		this.winAbort = new AbortController();
+		window.addEventListener(REGISTRY_UPDATED, () => this.requestUpdate(), {
+			signal: this.winAbort.signal,
+		});
+	}
+
+	disconnectedCallback() {
+		super.disconnectedCallback();
+		this.winAbort?.abort();
 	}
 
 	static get styles() {

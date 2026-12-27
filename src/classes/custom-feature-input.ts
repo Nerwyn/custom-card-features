@@ -226,7 +226,8 @@ export class CustomFeatureInput extends BaseCustomFeature {
 		if (
 			changedProperties.has('hass') ||
 			changedProperties.has('stateObj') ||
-			changedProperties.has('value')
+			changedProperties.has('value') ||
+			changedProperties.size == 0
 		) {
 			const thumb = this.renderTemplate(
 				this.config.thumb ?? 'text',

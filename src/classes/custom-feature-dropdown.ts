@@ -187,6 +187,7 @@ export class CustomFeatureDropdown extends BaseOptionSelectCustomFeature {
 			changedProperties.has('hass') ||
 			changedProperties.has('stateObj') ||
 			changedProperties.has('value') ||
+			changedProperties.size == 0 ||
 			optionsChanged
 		) {
 			let thumbType = this.renderTemplate(

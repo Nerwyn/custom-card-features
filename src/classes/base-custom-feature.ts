@@ -1,5 +1,5 @@
-import { hasTemplate, renderTemplate } from 'ha-nunjucks';
-import { CSSResult, LitElement, PropertyValues, css, html } from 'lit';
+import { hasTemplate, REGISTRY_UPDATED, renderTemplate } from 'ha-nunjucks';
+import { css, CSSResult, html, LitElement, PropertyValues } from 'lit';
 import { property, state } from 'lit/decorators.js';
 
 import { load } from 'js-yaml';
@@ -29,7 +29,8 @@ export class BaseCustomFeature extends LitElement {
 	@state() value?: string | number | boolean = 0;
 	entityId?: string;
 	valueAttribute?: string;
-	getValueFromHass: boolean = true;
+
+	@state() getValueFromHass: boolean = true;
 	getValueFromHassTimer?: ReturnType<typeof setTimeout>;
 	valueUpdateInterval?: ReturnType<typeof setInterval>;
 
@@ -56,6 +57,7 @@ export class BaseCustomFeature extends LitElement {
 	rtl: boolean = false;
 	tabIndex: number = 0;
 	firefox: boolean = /firefox|fxios/i.test(navigator.userAgent);
+	winAbort?: AbortController;
 
 	fireHapticEvent(haptic: HapticType) {
 		if (
@@ -585,7 +587,6 @@ export class BaseCustomFeature extends LitElement {
 		) as number;
 		this.getValueFromHassTimer = setTimeout(() => {
 			this.getValueFromHass = true;
-			this.requestUpdate();
 		}, valueFromHassDelay);
 	}
 	buildIcon(icon?: string) {
@@ -688,7 +689,6 @@ export class BaseCustomFeature extends LitElement {
 		clearTimeout(this.getValueFromHassTimer);
 		this.getValueFromHass = true;
 		this.setValue();
-		this.requestUpdate();
 	}
 
 	shouldUpdate(changedProperties: PropertyValues) {
@@ -696,7 +696,8 @@ export class BaseCustomFeature extends LitElement {
 			changedProperties.has('hass') ||
 			changedProperties.has('stateObj') ||
 			changedProperties.has('value') ||
-			changedProperties.has('shouldRenderRipple')
+			changedProperties.has('shouldRenderRipple') ||
+			changedProperties.size == 0
 		) {
 			const value = changedProperties.get('value') || this.value;
 			this.setValue();
@@ -735,11 +736,7 @@ export class BaseCustomFeature extends LitElement {
 			return true;
 		}
 
-		return (
-			changedProperties.size == 0 || // Explicitly request update
-			changedProperties.has('value') ||
-			changedProperties.has('pressed')
-		);
+		return changedProperties.has('value') || changedProperties.has('pressed');
 	}
 
 	firstUpdated(_changedProperties: PropertyValues) {
@@ -761,6 +758,19 @@ export class BaseCustomFeature extends LitElement {
 		} else {
 			this.removeAttribute('pressed');
 		}
+	}
+
+	connectedCallback() {
+		super.connectedCallback();
+		this.winAbort = new AbortController();
+		window.addEventListener(REGISTRY_UPDATED, () => this.requestUpdate(), {
+			signal: this.winAbort.signal,
+		});
+	}
+
+	disconnectedCallback() {
+		super.disconnectedCallback();
+		this.winAbort?.abort();
 	}
 
 	static get styles(): CSSResult | CSSResult[] {

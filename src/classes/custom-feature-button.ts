@@ -256,7 +256,8 @@ export class CustomFeatureButton extends BaseCustomFeature {
 		if (
 			changedProperties.has('hass') ||
 			changedProperties.has('stateObj') ||
-			changedProperties.has('value')
+			changedProperties.has('value') ||
+			changedProperties.size == 0
 		) {
 			let thumbType = this.renderTemplate(
 				this.config.thumb as string,

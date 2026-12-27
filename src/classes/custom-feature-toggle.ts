@@ -295,7 +295,8 @@ export class CustomFeatureToggle extends BaseCustomFeature {
 		if (
 			changedProperties.has('hass') ||
 			changedProperties.has('stateObj') ||
-			changedProperties.has('value')
+			changedProperties.has('value') ||
+			changedProperties.size == 0
 		) {
 			const checkedIcon = this.renderTemplate(
 				this.config.checked_icon as string,

@@ -1,6 +1,6 @@
 {
 	"name": "custom-card-features",
-	"version": "4.11.3",
+	"version": "4.11.4",
 	"description": "Custom Features for Home Assistant Tile Card And More!",
 	"main": "./dist/custom-features-row.min.js",
 	"type": "module",
@@ -27,27 +27,27 @@
 	},
 	"homepage": "https://github.com/Nerwyn/custom-card-features#readme",
 	"dependencies": {
-		"ha-nunjucks": "^1.7.9",
-		"js-yaml": "^5.5.0",
+		"ha-nunjucks": "github:nerwyn/ha-nunjucks#dev",
+		"js-yaml": "^5.6.1",
 		"lit": "^3.3.3"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
-		"@rspack/cli": "^2.3.0",
-		"@rspack/core": "^2.3.0",
+		"@rspack/cli": "^2.3.7",
+		"@rspack/core": "^2.3.7",
 		"@typescript-eslint/eslint-plugin": "^8.62.1",
 		"@typescript-eslint/parser": "^8.62.1",
-		"eslint": "^10.13.0",
-		"eslint-config-prettier": "^10.1.8",
+		"eslint": "^10.17.0",
+		"eslint-config-prettier": "^10.2.0",
 		"eslint-plugin-prettier": "^5.5.7",
-		"home-assistant-js-websocket": "^9.8.1",
-		"lint-staged": "^17.6.0",
-		"lit-css-loader": "^4.0.1",
+		"home-assistant-js-websocket": "^9.11.0",
+		"lint-staged": "^17.7.1",
+		"lit-css-loader": "^4.0.3",
 		"minify-html-literals-loader": "^1.1.1",
-		"prettier": "^3.9.10",
+		"prettier": "^3.10.3",
 		"prettier-plugin-organize-imports": "^4.3.0",
 		"ts-loader": "^9.6.2",
 		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.72.1"
+		"typescript-eslint": "^8.77.0"
 	}
 }

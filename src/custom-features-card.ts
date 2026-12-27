@@ -1,4 +1,4 @@
-import { hasTemplate, renderTemplate } from 'ha-nunjucks';
+import { hasTemplate, REGISTRY_UPDATED, renderTemplate } from 'ha-nunjucks';
 import { css, html, LitElement, PropertyValues } from 'lit';
 import { property, queryAll } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
@@ -17,6 +17,8 @@ export class CustomFeaturesCard extends LitElement {
 	featureHeight: number = 42;
 	transparent: boolean = false;
 	styles: string = '';
+
+	winAbort?: AbortController;
 
 	static getConfigElement() {
 		return document.createElement('custom-features-card-editor');
@@ -79,7 +81,11 @@ export class CustomFeaturesCard extends LitElement {
 	}
 
 	shouldUpdate(changedProperties: PropertyValues) {
-		if (changedProperties.has('hass') || changedProperties.has('config')) {
+		if (
+			changedProperties.has('hass') ||
+			changedProperties.has('config') ||
+			changedProperties.size == 0
+		) {
 			const styles = this.renderTemplate(
 				this.config.styles as string,
 			) as string;
@@ -154,6 +160,19 @@ export class CustomFeaturesCard extends LitElement {
 
 	firstUpdated() {
 		this.addEventListener('cf-attributes', this.onAttributeEvent, true);
+	}
+
+	connectedCallback() {
+		super.connectedCallback();
+		this.winAbort = new AbortController();
+		window.addEventListener(REGISTRY_UPDATED, () => this.requestUpdate(), {
+			signal: this.winAbort.signal,
+		});
+	}
+
+	disconnectedCallback() {
+		super.disconnectedCallback();
+		this.winAbort?.abort();
 	}
 
 	static get styles() {

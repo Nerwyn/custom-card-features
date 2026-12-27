@@ -244,7 +244,8 @@ export class CustomFeatureSlider extends BaseCustomFeature {
 		if (
 			changedProperties.has('hass') ||
 			changedProperties.has('stateObj') ||
-			changedProperties.has('value')
+			changedProperties.has('value') ||
+			changedProperties.size == 0
 		) {
 			const min =
 				parseFloat(
