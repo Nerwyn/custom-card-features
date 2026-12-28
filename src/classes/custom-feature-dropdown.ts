@@ -154,10 +154,10 @@ export class CustomFeatureDropdown extends BaseOptionSelectCustomFeature {
 								this.buildIcon(
 									this.thumbType.includes('md3-fab') && this.open
 										? 'mdi:close'
-										: this.selectedIcon,
+										: this.selectedIcon || this.icon,
 								) || html`<div class="icon"></div>`
 							}${this.buildLabel(
-								this.selectedLabel,
+								this.selectedLabel || this.label,
 							)}${buildStyles(this.selectedStyles)}`
 						: html`${this.buildIcon(
 								this.thumbType.includes('md3-fab') && this.open

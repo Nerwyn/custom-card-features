@@ -68,7 +68,8 @@ export class CustomFeaturesCard extends LitElement {
 	}
 
 	render() {
-		return html`<ha-card class=${classMap({ transparent: this.transparent })}
+		return html`<ha-card
+				class=${classMap({ 'transparent-card': this.transparent })}
 				>${this.config.features.map(
 					(row) =>
 						html`<service-call
@@ -189,7 +190,7 @@ export class CustomFeaturesCard extends LitElement {
 				padding: 12px 12px 0;
 			}
 
-			ha-card.transparent {
+			ha-card.transparent-card {
 				all: unset;
 				display: flex;
 				flex-direction: column;
