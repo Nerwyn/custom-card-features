@@ -653,7 +653,7 @@ attributes:
     - color
 ```
 
-Setting an attribute value to a string like `button` in the example above will add it to the parent row. Setting it to an array like `slider` in the example above will cycle through the values in the array, removing it once it cycles through all values. If you want to set attributes without removing them, use a string value. If you want to toggle the attribute or cycle through attribute values, use an array value.
+Setting an attribute value to a string like `button` in the example above will add it to the parent row, but not remove it when pressed again. Setting it to an array like `slider` in the example above will cycle through the values in the array, removing it once it cycles through all values. If you want to set attributes without removing them, use a string value. If you want to toggle the attribute or cycle through attribute values, use an array value.
 
 Then use CSS to selectively display custom features.
 
