@@ -7,6 +7,8 @@
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
 		"build": "npx rspack && gzip -fk dist/custom-card-features.min.js",
+		"deploy": "scp -r ./dist/. root@homeassistant.local:/config/www/community/custom-card-features",
+		"build:deploy": "npm run build && npm run deploy",
 		"prelint": "tsc --noemit",
 		"lint": "eslint --fix --config ./eslint.config.js",
 		"build-css": "tcm src",

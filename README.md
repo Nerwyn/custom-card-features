@@ -641,6 +641,8 @@ For momentary repeat and end actions you can include the number of seconds a but
 
 You can use the `Fire DOM event` action to set attributes on custom features rows and custom features cards. You can then use CSS to apply custom styles to custom features based on these attributes.
 
+Set `event_type` to `cf-attributes` and then define the attributes object to set them and their value when called.
+
 ```yaml
 action: fire-dom-event
 event_type: cf-attributes
@@ -652,6 +654,30 @@ attributes:
 ```
 
 Setting an attribute value to a string like `button` in the example above will add it to the parent row. Setting it to an array like `slider` in the example above will cycle through the values in the array, removing it once it cycles through all values. If you want to set attributes without removing them, use a string value. If you want to toggle the attribute or cycle through attribute values, use an array value.
+
+Then use CSS to selectively display custom features.
+
+```css
+/* Hide these two buttons when any slider attribute is set */
+:host([slider]) custom-feature-button:nth-of-type(2),
+:host([slider]) custom-feature-button:nth-of-type(3) {
+  display: none;
+}
+
+/* Hide sliders by default */
+custom-feature-slider {
+  display: none;
+}
+
+/* Selectively display brightness and color sliders when 
+   slider attribute is set to the appropriate value */
+:host([slider='brightness']) custom-feature-slider:nth-of-type(1) {
+  display: flex;
+}
+:host([slider='color']) custom-feature-slider:nth-of-type(2) {
+  display: flex;
+}
+```
 
 # YAML Examples
 
