@@ -55,6 +55,9 @@ export async function handleConfirmation(
 
 		return await helpers.showConfirmationDialog(node, {
 			text,
+			title: (confirmation as IConfirmation).title,
+			dismissText: (confirmation as IConfirmation).dismiss_text,
+			confirmText: (confirmation as IConfirmation).confirm_text,
 			confirm: () => true,
 			cancel: () => false,
 		});

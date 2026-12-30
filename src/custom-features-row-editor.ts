@@ -907,42 +907,61 @@ export class CustomFeaturesRowEditor extends LitElement {
 						`
 					: ''
 			}
-			${
-				action != 'none'
-					? html`${this.buildSelector(
-							'Confirmation',
-							`${actionType}.confirmation`,
-							{
-								boolean: {},
-							},
-							false,
-						)}
-						${
-							this.activeEntry?.[actionType]?.confirmation
-								? html`${this.buildSelector(
-										'Text',
-										`${actionType}.confirmation.text`,
-										{
-											text: {},
-										},
-									)}
-									${this.buildSelector(
-										'Exemptions',
-										`${actionType}.confirmation.exemptions`,
-										{
-											select: {
-												multiple: true,
-												mode: 'list',
-												options: this.people,
-												reorder: false,
-											},
-										},
-									)}`
-								: ''
-						}`
-					: ''
-			}
+			${action != 'none' ? this.buildConfirmationSelector(actionType) : ''}
 		</div>`;
+	}
+
+	buildConfirmationSelector(actionType: ActionType) {
+		return html`${this.buildSelector(
+			'Confirmation',
+			`${actionType}.confirmation`,
+			{
+				boolean: {},
+			},
+			false,
+		)}
+		${
+			this.activeEntry?.[actionType]?.confirmation
+				? html`<div class="form">
+							${this.buildSelector(
+								'Title',
+								`${actionType}.confirmation.title`,
+								{
+									text: {},
+								},
+							)}
+							${this.buildSelector('Text', `${actionType}.confirmation.text`, {
+								text: {},
+							})}
+							${this.buildSelector(
+								'Confirm Text',
+								`${actionType}.confirmation.confirm_text`,
+								{
+									text: {},
+								},
+							)}
+							${this.buildSelector(
+								'Dismiss Text',
+								`${actionType}.confirmation.dismiss_text`,
+								{
+									text: {},
+								},
+							)}
+						</div>
+						${this.buildSelector(
+							'Exemptions',
+							`${actionType}.confirmation.exemptions`,
+							{
+								select: {
+									multiple: true,
+									mode: 'list',
+									options: this.people,
+									reorder: false,
+								},
+							},
+						)}`
+				: ''
+		}`;
 	}
 
 	buildTabBar(index: number, handler: (_e: Event) => void, tabs: string[]) {
