@@ -815,7 +815,7 @@ export class CustomFeaturesRowEditor extends LitElement {
 		`;
 	}
 
-	buildActionOption(label: string, actionType: ActionType, selector: object) {
+	buildActionOptions(label: string, actionType: ActionType, selector: object) {
 		const context = this.getEntryContext(this.activeEntry as IEntry);
 		const action = this.renderTemplate(
 			this.activeEntry?.[actionType]?.action ?? 'none',
@@ -1003,7 +1003,7 @@ export class CustomFeaturesRowEditor extends LitElement {
 			case 1: {
 				actionSelectors = html`
 					${actionsTabBar}
-					${this.buildActionOption(
+					${this.buildActionOptions(
 						'Start behavior (optional)',
 						'momentary_start_action',
 						defaultUiActions,
@@ -1011,12 +1011,12 @@ export class CustomFeaturesRowEditor extends LitElement {
 					${this.buildAlertBox(
 						"Set the action below, and then use the code editor to set a data field to the seconds the feature was held down using a template like '{{ hold_secs | float }}'.",
 					)}
-					${this.buildActionOption(
+					${this.buildActionOptions(
 						'Repeat behavior (optional)',
 						'momentary_repeat_action',
 						defaultUiActions,
 					)}
-					${this.buildActionOption(
+					${this.buildActionOptions(
 						'End behavior (optional)',
 						'momentary_end_action',
 						defaultUiActions,
@@ -1028,17 +1028,17 @@ export class CustomFeaturesRowEditor extends LitElement {
 			default: {
 				actionSelectors = html`
 					${actionsTabBar}
-					${this.buildActionOption(
+					${this.buildActionOptions(
 						'Tap behavior (optional)',
 						'tap_action',
 						defaultUiActions,
 					)}
-					${this.buildActionOption(
+					${this.buildActionOptions(
 						'Double tap behavior (optional)',
 						'double_tap_action',
 						defaultUiActions,
 					)}
-					${this.buildActionOption('Hold behavior (optional)', 'hold_action', {
+					${this.buildActionOptions('Hold behavior (optional)', 'hold_action', {
 						ui_action: {
 							actions: Actions,
 							default_action: 'none',
@@ -1267,7 +1267,7 @@ export class CustomFeaturesRowEditor extends LitElement {
 			`)}
 			${this.buildInteractionsPanel(html`
 				${this.buildAlertBox()}
-				${this.buildActionOption('Behavior', 'tap_action', {
+				${this.buildActionOptions('Behavior', 'tap_action', {
 					ui_action: {
 						actions: actionsNoRepeat,
 						default_action: 'perform-action',
@@ -1511,7 +1511,7 @@ export class CustomFeaturesRowEditor extends LitElement {
 			},
 		};
 		const actionSelectors = html`
-			${this.buildActionOption('Behavior', 'tap_action', defaultUiActions)}
+			${this.buildActionOptions('Behavior', 'tap_action', defaultUiActions)}
 		`;
 		return html`
 			${this.buildMainFeatureOptions()}
@@ -1547,8 +1547,8 @@ export class CustomFeaturesRowEditor extends LitElement {
 		};
 		const actionSelectors = html`
 			${this.buildAlertBox()}
-			${this.buildActionOption('Tap behavior', 'tap_action', defaultTapActions)}
-			${this.buildActionOption(
+			${this.buildActionOptions('Tap behavior', 'tap_action', defaultTapActions)}
+			${this.buildActionOptions(
 				'Hold behavior (optional)',
 				'hold_action',
 				defaultHoldActions,
@@ -1787,7 +1787,7 @@ export class CustomFeaturesRowEditor extends LitElement {
 				})}
 			`)}
 			${this.buildInteractionsPanel(html`
-				${this.buildActionOption('Behavior', 'tap_action', {
+				${this.buildActionOptions('Behavior', 'tap_action', {
 					ui_action: {
 						actions: actionsNoRepeat,
 						default_action: 'toggle',
@@ -2072,7 +2072,7 @@ export class CustomFeaturesRowEditor extends LitElement {
 			${this.buildAppearancePanel(this.buildCommonAppearanceOptions())}
 			${this.buildInteractionsPanel(html`
 				${this.buildAlertBox()}
-				${this.buildActionOption('Behavior', 'tap_action', {
+				${this.buildActionOptions('Behavior', 'tap_action', {
 					ui_action: {
 						actions: actionsNoRepeat,
 						default_action: 'perform-action',
