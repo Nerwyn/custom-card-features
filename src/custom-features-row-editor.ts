@@ -907,11 +907,11 @@ export class CustomFeaturesRowEditor extends LitElement {
 						`
 					: ''
 			}
-			${action != 'none' ? this.buildConfirmationSelector(actionType) : ''}
+			${action != 'none' ? this.buildConfirmationOptions(actionType) : ''}
 		</div>`;
 	}
 
-	buildConfirmationSelector(actionType: ActionType) {
+	buildConfirmationOptions(actionType: ActionType) {
 		return html`${this.buildSelector(
 			'Confirmation',
 			`${actionType}.confirmation`,
